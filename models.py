@@ -2,8 +2,8 @@
 
 from pymongo import MongoClient
 from datetime import datetime
-from bson import ObjectId
-from .utils.auth_utils import hash_password, check_password
+from bson from .utils.auth_utils import hash_password, verify_passwordId
+import hashlib
 
 class Database:
     def __init__(self, uri):
@@ -20,7 +20,7 @@ class User:
     def create_user(self, email, password, first_name, last_name, role):
         """Create a new user with hashed password"""
         # Hash the password
-        hashed_password = hash_password(password)
+        hashed_password = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
 
         
         user_data = {
@@ -47,7 +47,8 @@ class User:
     
     def verify_password(self, password, hashed_password):
         """Verify password against hash"""
-        return check_password(password, hashed_password.password)
+        return hashed_password == hashlib.sha256(password.encode("utf-8")).hexdigest()
+
 
     
     def update_user(self, user_id, update_data):
